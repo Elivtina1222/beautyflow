@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Моя принцесса — проверка адаптива</title>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      margin: 0;
+      font: 13px/1.5 "Segoe UI", system-ui, sans-serif;
+      background: #241c18;
+      color: #f5efe8;
+      padding: 18px;
+    }
+    h1 { font-size: 16px; margin: 0 0 4px; }
+    p { margin: 0 0 14px; color: #c9b9ae; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    button {
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 9px;
+      border: 1px solid #5b463b;
+      background: #33261f;
+      color: #f5efe8;
+      font: inherit;
+      cursor: pointer;
+    }
+    button.is-active { background: #8d4a68; border-color: #8d4a68; }
+    iframe {
+      width: 375px;
+      height: 760px;
+      border: 1px solid #5b463b;
+      border-radius: 14px;
+      background: #fff;
+      display: block;
+    }
+    pre { margin: 12px 0 0; color: #b9e2c8; font: 12px/1.5 Consolas, monospace; white-space: pre-wrap; }
+    a { color: #e9bcc9; }
+  </style>
+</head>
+<body>
+  <h1>Моя принцесса — проверка адаптива</h1>
+  <p>Служебная страница для приёмки: открывает <a href="index.html">index.html</a> в iframe шириной 320, 375 и 430 px — ровно те ширины, что требует ТЗ для экрана мастера. Меню и доска не входят в мобильные требования.</p>
+  <div class="row" id="sizes">
+    <button type="button" data-w="320">320 px</button>
+    <button type="button" data-w="375" class="is-active">375 px</button>
+    <button type="button" data-w="430">430 px</button>
+  </div>
+  <iframe id="frame" src="index.html" title="Моя принцесса в мобильной ширине"></iframe>
+  <pre id="out">Измеряю…</pre>
+
+  <script>
+    const frame = document.getElementById("frame");
+    const out = document.getElementById("out");
+
+    function measure() {
+      try {
+        const d = frame.contentDocument;
+        const vw = frame.contentWindow.innerWidth;
+        const doc = d.documentElement;
+        const overflow = doc.scrollWidth - doc.clientWidth;
+        out.textContent =
+          "Ширина: " + vw + " px\n" +
+          "scrollWidth: " + doc.scrollWidth + " px\n" +
+          "clientWidth: " + doc.clientWidth + " px\n" +
+          "Горизонтальная прокрутка: " + (overflow > 0 ? "ЕСТЬ (+" + overflow + " px)" : "нет");
+      } catch (err) {
+        out.textContent = "Не удалось прочитать iframe: " + err;
+      }
+    }
+
+    document.getElementById("sizes").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-w]");
+      if (!btn) return;
+      document.querySelectorAll("#sizes button").forEach((b) => b.classList.toggle("is-active", b === btn));
+      frame.style.width = btn.dataset.w + "px";
+      setTimeout(measure, 150);
+    });
+
+    frame.addEventListener("load", () => setTimeout(measure, 300));
+  </script>
+</body>
+</html>
