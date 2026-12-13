@@ -1,7 +1,7 @@
 # «Моя принцесса» — трекер задач салона красоты
 
 Демо-MVP по техническому заданию: одна канбан-доска на весь салон, две роли (администратор и мастер), экран «Сегодня» для мастера и предпросмотр Telegram-напоминаний. Интерфейс оформлен по брендбуку салона «Моя принцесса».
-
+image/Salon krasoti_trekewr zadach_doska zadach.png image/Salon krasoti_trekewr zadach_vxod.png image/Salon krasoti_trekewr zadach_mastera.png
 Проект собран без сборки и зависимостей: чистые HTML, CSS и JavaScript. Достаточно открыть `index.html` в браузере.
 
 ---
